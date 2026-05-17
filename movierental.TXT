@@ -1,0 +1,332 @@
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 24
+Server version: 8.0.46 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| akash              |
+| bookstore_db       |
+| da1                |
+| information_schema |
+| instagram_clone_db |
+| mysql              |
+| performance_schema |
+| pfs1               |
+| studentdb          |
+| sys                |
++--------------------+
+10 rows in set (0.00 sec)
+
+mysql> CREATE DATABASE movierental_db;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> use movierental_db;
+Database changed
+mysql> CREATE TABLE Directors(
+    -> director_id INT AUTO_INCREMENT PRIMARY KEY,
+    -> director_name VARCHAR(100) NOT NULL,
+    -> country VARCHAR(50)
+    -> );
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> CREATE TABLE Categories (
+    ->     category_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     category_name VARCHAR(50) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> CREATE TABLE Customers (
+    ->     customer_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     customer_name VARCHAR(100),
+    ->     email VARCHAR(100) UNIQUE,
+    ->     city VARCHAR(50),
+    ->     membership_date DATE
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> CREATE TABLE Movies (
+    ->     movie_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     movie_title VARCHAR(150),
+    ->     rental_price DECIMAL(10,2),
+    ->     available_copies INT,
+    ->     director_id INT,
+    ->     category_id INT,
+    ->
+    ->     FOREIGN KEY (director_id) REFERENCES Directors(director_id),
+    ->     FOREIGN KEY (category_id) REFERENCES Categories(category_id)
+    -> );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> CREATE TABLE Rentals (
+    ->     rental_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     rental_date DATE,
+    ->     return_date DATE,
+    ->     customer_id INT,
+    ->
+    ->     FOREIGN KEY (customer_id) REFERENCES Customers(customer_id)
+    -> );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> CREATE TABLE Rental_Details (
+    ->     detail_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     rental_id INT,
+    ->     movie_id INT,
+    ->     quantity INT,
+    ->     price_at_rental DECIMAL(10,2),
+    ->
+    ->     FOREIGN KEY (rental_id) REFERENCES Rentals(rental_id),
+    ->     FOREIGN KEY (movie_id) REFERENCES Movies(movie_id)
+    -> );
+Query OK, 0 rows affected (0.08 sec)
+
+mysql> INSERT INTO Directors (director_name, country) VALUES
+    -> ('B. Sukumar','India'),
+    -> ('Anthony and JeoRusso','USA'),
+    -> ('S. S. Rajamouli', 'India');
+Query OK, 3 rows affected (0.02 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO Categories (category_name) VALUES
+    -> ('Action'),
+    -> ('Drama'),
+    -> ('Sci-Fi'),
+    -> ('Adventure');
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO Movies
+    -> (movie_title, rental_price, available_copies, director_id, category_id)
+    -> VALUES
+    -> ('Pushpa-2', 300, 50, 1, 1)
+    -> ('Avengers Endgame', 350, 100, 2, 1),
+    -> ^c
+    -> INSERT INTO Movies
+    -> (movie_title, rental_price, available_copies, director_id, category_id)
+    -> VALUES
+    -> ('Pushpa-2', 300, 50, 1, 1),
+    -> ('Avengers Endgame', 350, 100, 2, 1),
+    -> ('RRR', 315, 300, 3, 1);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '('Avengers Endgame', 350, 100, 2, 1),
+^c
+INSERT INTO Movies
+(movie_title, rental' at line 5
+mysql> INSERT INTO Movies
+    -> (movie_title, rental_price, available_copies, director_id, category_id)
+    -> VALUES
+    -> ('Pushpa-2', 300, 50, 1, 1),
+    -> ('Avengers Endgame', 350, 100, 2, 1),
+    -> ('RRR', 315, 300, 3, 1);
+Query OK, 3 rows affected (0.02 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO Customers
+    -> (customer_name, email, city, membership_date)
+    -> VALUES
+    -> ('Sai','Sai@gmail.com','U.P','2024-01-15'),
+    -> ('Anvar','Anvar@gmail.com','Jammukashmir', '2022-04-9'),
+    -> ('Ajay','Ajay@gmail.com','A.P','2024-04-12');
+Query OK, 3 rows affected (0.02 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO Rentals
+    -> (rental_date, return_date, customer_id)
+    -> VALUES
+    -> (1, 1, 1, 120.00),
+    -> (1, 2, 1, 200.00),
+    -> (2, 4, 2, 250.00),
+    -> (3, 3, 1, 180.00),
+    -> (4, 5, 1, 220.00);
+ERROR 1136 (21S01): Column count doesn't match value count at row 1
+mysql> INSERT INTO Rentals
+    -> (rental_date, return_date, customer_id)
+    -> VALUES
+    -> (1, 1, 1, 120.00),
+    -> (2, 4, 2, 250.00),
+    -> (3, 3, 1, 180.00),
+    -> (4, 5, 1, 220.00);
+ERROR 1136 (21S01): Column count doesn't match value count at row 1
+mysql> INSERT INTO Rentals
+    -> (rental_date, return_date, customer_id)
+    -> VALUES
+    -> ('2024-05-01', '2024-05-05', 1),
+    -> ('2024-05-03', '2024-05-06', 2),
+    -> ('2024-05-07', '2024-05-10', 1),
+    -> ('2024-05-10', '2024-05-12', 3);
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO Rental_Details
+    -> (rental_id, movie_id, quantity, price_at_rental)
+    -> VALUES
+    -> (1, 1, 1, 300.00),
+    -> (1, 2, 1, 350.00),
+    -> (2, 3, 2, 315.00),
+    -> (3, 1, 1, 300.00),
+    -> (4, 2, 1, 350.00);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM Directors;
++-------------+----------------------+---------+
+| director_id | director_name        | country |
++-------------+----------------------+---------+
+|           1 | B. Sukumar           | India   |
+|           2 | Anthony and JeoRusso | USA     |
+|           3 | S. S. Rajamouli      | India   |
++-------------+----------------------+---------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT * FROM Categories;
++-------------+---------------+
+| category_id | category_name |
++-------------+---------------+
+|           1 | Action        |
+|           2 | Drama         |
+|           3 | Sci-Fi        |
+|           4 | Adventure     |
++-------------+---------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT * FROM Customers;
++-------------+---------------+-----------------+--------------+-----------------+
+| customer_id | customer_name | email           | city         | membership_date |
++-------------+---------------+-----------------+--------------+-----------------+
+|           1 | Sai           | Sai@gmail.com   | U.P          | 2024-01-15      |
+|           2 | Anvar         | Anvar@gmail.com | Jammukashmir | 2022-04-09      |
+|           3 | Ajay          | Ajay@gmail.com  | A.P          | 2024-04-12      |
++-------------+---------------+-----------------+--------------+-----------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT * FROM Movies;
++----------+------------------+--------------+------------------+-------------+-------------+
+| movie_id | movie_title      | rental_price | available_copies | director_id | category_id |
++----------+------------------+--------------+------------------+-------------+-------------+
+|        1 | Pushpa-2         |       300.00 |               50 |           1 |           1 |
+|        2 | Avengers Endgame |       350.00 |              100 |           2 |           1 |
+|        3 | RRR              |       315.00 |              300 |           3 |           1 |
++----------+------------------+--------------+------------------+-------------+-------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT * FROM Rentals;
++-----------+-------------+-------------+-------------+
+| rental_id | rental_date | return_date | customer_id |
++-----------+-------------+-------------+-------------+
+|         1 | 2024-05-01  | 2024-05-05  |           1 |
+|         2 | 2024-05-03  | 2024-05-06  |           2 |
+|         3 | 2024-05-07  | 2024-05-10  |           1 |
+|         4 | 2024-05-10  | 2024-05-12  |           3 |
++-----------+-------------+-------------+-------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT * FROM Rental_Details;
++-----------+-----------+----------+----------+-----------------+
+| detail_id | rental_id | movie_id | quantity | price_at_rental |
++-----------+-----------+----------+----------+-----------------+
+|         1 |         1 |        1 |        1 |          300.00 |
+|         2 |         1 |        2 |        1 |          350.00 |
+|         3 |         2 |        3 |        2 |          315.00 |
+|         4 |         3 |        1 |        1 |          300.00 |
+|         5 |         4 |        2 |        1 |          350.00 |
++-----------+-----------+----------+----------+-----------------+
+5 rows in set (0.00 sec)
+
+mysql> -- 1.Display all movie titles and their rental prices
+mysql> SELECT movie_title, rental_price
+    -> FROM Movies;
++------------------+--------------+
+| movie_title      | rental_price |
++------------------+--------------+
+| Pushpa-2         |       300.00 |
+| Avengers Endgame |       350.00 |
+| RRR              |       315.00 |
++------------------+--------------+
+3 rows in set (0.00 sec)
+
+mysql> -- 2. Show the names and cities of all customers
+mysql> SELECT customer_name, city
+    -> FROM Customers;
++---------------+--------------+
+| customer_name | city         |
++---------------+--------------+
+| Sai           | U.P          |
+| Anvar         | Jammukashmir |
+| Ajay          | A.P          |
++---------------+--------------+
+3 rows in set (0.00 sec)
+
+mysql> -- 3. Display movie titles along with their director names
+mysql> SELECT M.movie_title,
+    ->        D.director_name
+    -> FROM Movies M
+    -> JOIN Directors D
+    -> ON M.director_id = D.director_id;
++------------------+----------------------+
+| movie_title      | director_name        |
++------------------+----------------------+
+| Pushpa-2         | B. Sukumar           |
+| Avengers Endgame | Anthony and JeoRusso |
+| RRR              | S. S. Rajamouli      |
++------------------+----------------------+
+3 rows in set (0.00 sec)
+
+mysql> -- 4. Find the total number of rentals made by each customer
+mysql> SELECT C.customer_name,
+    ->        COUNT(R.rental_id) AS total_rentals
+    -> FROM Customers C
+    -> JOIN Rentals R
+    -> ON C.customer_id = R.customer_id
+    -> GROUP BY C.customer_name;
++---------------+---------------+
+| customer_name | total_rentals |
++---------------+---------------+
+| Sai           |             2 |
+| Anvar         |             1 |
+| Ajay          |             1 |
++---------------+---------------+
+3 rows in set (0.00 sec)
+
+mysql> -- 5. Find the movie that generated the highest rental revenue
+mysql> SELECT M.movie_title,
+    ->        SUM(RD.quantity * RD.price_at_rental) AS total_revenue
+    -> FROM Rental_Details RD
+    -> JOIN Movies M
+    -> ON RD.movie_id = M.movie_id
+    -> GROUP BY M.movie_title
+    -> ORDER BY total_revenue DESC
+    -> LIMIT 1;
++------------------+---------------+
+| movie_title      | total_revenue |
++------------------+---------------+
+| Avengers Endgame |        700.00 |
++------------------+---------------+
+1 row in set (0.00 sec)
+
+mysql> -- 6. Display customers who rented more than one different movie
+mysql> SELECT C.customer_name,
+    ->        COUNT(DISTINCT RD.movie_id) AS number_of_movies_rented
+    -> FROM Customers C
+    -> JOIN Rentals R
+    -> ON C.customer_id = R.customer_id
+    -> JOIN Rental_Details RD
+    -> ON R.rental_id = RD.rental_id
+    -> GROUP BY C.customer_name
+    -> HAVING COUNT(DISTINCT RD.movie_id) > 1;
++---------------+-------------------------+
+| customer_name | number_of_movies_rented |
++---------------+-------------------------+
+| Sai           |                       2 |
++---------------+-------------------------+
+1 row in set (0.01 sec)
+
+mysql>
